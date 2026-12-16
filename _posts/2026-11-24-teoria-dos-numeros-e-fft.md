@@ -18,8 +18,10 @@ Sabe aquele problema clássico, o Two Sum? Então, nós podemos reduzir o proble
 ### Como reduzimos para Two Sum?
 
 Isso é bem simples: vamos construir um polinômio $P(x) = \sum_{1}^{N - 1} x^{i^{2} \pmod {N}}$ em que cada termo corresponde a um quadrado módulo N. Mais precisamente, para cada i em [1, N - 1], adicionamos uma unidade ao coeficiente de $x^{i^{2} \pmod{N}}$.
-Com isso, nós podemos encontrar $P(x)^{2}$ e depois de alguns ajustes, fornecer o resultado e para isso vamos usar FFT para encontrar a multiplicação do polinômio.
-Após encontrar o resultado do quadrado do polinômio, nós vamos: somar os coeficientes do polinômio resultante, pois já encontramos as combinações de A e B dado um C fixo e iremos subtrair a quantidade de pares em que $A^{2} \equiv B^{2} \pmod{N}$ já que temos que dividir o número de combinações em dois, pois estamos usando o mesmo polinômio e $A \le B$.
+Com isso, nós podemos encontrar $P(x)^{2}$ que para um dado s, nós temos a quantidade de pares (i, j) em que s = i + j no coeficiente de $x^{s}$ e depois de alguns ajustes, fornecer o resultado. Para isso vamos usar FFT para encontrar a multiplicação do polinômio.
+<br>
+Após encontrar o resultado do quadrado do polinômio, nós vamos: somar os coeficientes do polinômio resultante, pois já encontramos o número de combinações de A e B dado um C fixo e iremos subtrair a quantidade de pares em que $A^{2} \equiv B^{2} \pmod{N}$ já que temos que dividir o número de combinações em dois, pois estamos usando o mesmo polinômio e $A \le B$.
+<br>
 Finalizando essa conta, nós podemos dividir o resultado em dois e somar o número de triplas em que os quadrados de A e B são congruentes módulo N.
 
 
