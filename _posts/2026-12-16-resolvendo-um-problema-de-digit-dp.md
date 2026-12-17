@@ -284,24 +284,25 @@ modint countAnagrams(string& s) {
 void solve() {
     string s;
 
-    cin >> s;
+    while(cin >> s) {
 
-    for(int i = 0; i <= (int)s.size(); ++i) {
-        nck[i][0] = nck[i][i] = 1;
-        for(int j = 1; j < i; ++j)
-            nck[i][j] = nck[i - 1][j] + nck[i - 1][j - 1];
+        for(int i = 0; i <= (int)s.size(); ++i) {
+            nck[i][0] = nck[i][i] = 1;
+            for(int j = 1; j < i; ++j)
+                nck[i][j] = nck[i - 1][j] + nck[i - 1][j - 1];
+        }
+
+        modint ans = countAnagrams(s);
+        
+        size_t pos = s.find('0');
+        
+        if(pos != string :: npos) {
+            s.erase(pos, 1);
+            ans -= countAnagrams(s);
+        }
+
+        cout << ans << '\n';
     }
-
-    modint ans = countAnagrams(s);
-    
-    size_t pos = s.find('0');
-    
-    if(pos != string :: npos) {
-        s.erase(pos, 1);
-        ans -= countAnagrams(s);
-    }
-
-    cout << ans << '\n';
 }
 
 int main() {
